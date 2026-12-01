@@ -68,6 +68,7 @@
     .appointment-form label{font-size:.82rem;font-weight:700;color:#e6e6e6}
     .appointment-form input,.appointment-form select{width:100%;padding:12px 14px;border:1px solid #555;border-radius:9px;background:#fff;color:#171717}
     .appointment-form button{margin-top:8px;cursor:pointer}
+    .appointment-box [hidden]{display:none}
     .appointment-form small{font-size:.75rem;color:#c7c7c7}
     .whatsapp{position:fixed;right:22px;bottom:22px;z-index:30;background:#1fa968;color:#fff;border-radius:999px;padding:14px 19px;text-decoration:none;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.2)}
     @media(max-width:900px){.top-details{display:none}.hero-grid{grid-template-columns:1fr 1fr;gap:22px}.hero-visual{height:390px}.services{grid-template-columns:repeat(3,1fr)}.clinic-grid,.radiology-grid{gap:34px}.appointment-box{padding:38px}}
@@ -213,14 +214,15 @@
     <section class="appointment" id="cita">
       <div class="container appointment-box">
         <div><div class="eyebrow" style="color:#c1c4c8">Da el primer paso</div><h2>Tu próxima sonrisa comienza aquí.</h2><p>Completa tus datos y envíanos tu solicitud por WhatsApp. Nuestro equipo confirmará la disponibilidad.</p></div>
-        <form class="appointment-form" id="appointmentForm">
-          <label for="patientName">Nombre y apellido</label><input id="patientName" name="name" autocomplete="name" required placeholder="Tu nombre">
-          <label for="patientPhone">Teléfono</label><input id="patientPhone" name="phone" type="tel" autocomplete="tel" required placeholder="+58 4xx xxx xxxx">
-          <label for="patientService">Tratamiento de interés</label><select id="patientService" name="service" required><option value="">Selecciona una opción</option><option>Odontología general</option><option>Ortodoncia</option><option>Endodoncia</option><option>Periodoncia</option><option>Prótesis dentales</option><option>Limpieza dental</option><option>Blanqueamiento dental</option><option>Radiología odontológica</option><option>Otro / Necesito orientación</option></select>
-          <label for="preferredDate">Fecha preferida (opcional)</label><input id="preferredDate" name="date" type="date">
+        <form class="appointment-form" id="appointmentForm" hidden>
+          <label for="patientName">Nombre y apellido</label><input id="patientName" autocomplete="name" required placeholder="Tu nombre">
+          <label for="patientPhone">Teléfono</label><input id="patientPhone" type="tel" autocomplete="tel" required placeholder="+58 4xx xxx xxxx">
+          <label for="patientService">Tratamiento de interés</label><select id="patientService" required><option value="">Selecciona una opción</option><option>Odontología general</option><option>Ortodoncia</option><option>Endodoncia</option><option>Periodoncia</option><option>Prótesis dentales</option><option>Limpieza dental</option><option>Blanqueamiento dental</option><option>Radiología odontológica</option><option>Otro / Necesito orientación</option></select>
+          <label for="preferredDate">Fecha preferida (opcional)</label><input id="preferredDate" type="date">
           <button class="button light" type="submit">Enviar solicitud por WhatsApp ↗</button>
           <small>Esta solicitud no confirma una cita. La clínica verificará la disponibilidad contigo.</small>
         </form>
+        <a class="button light" id="appointmentFallback" href="https://wa.me/584249571287" target="_blank" rel="noopener noreferrer">Solicitar cita por WhatsApp ↗</a>
       </div>
     </section>
     <section id="contacto">
@@ -240,21 +242,8 @@
     const links=document.getElementById('navLinks');
     toggle.addEventListener('click',()=>{const open=links.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});
     links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');toggle.setAttribute('aria-expanded','false');}));
-    document.querySelectorAll('[data-service]').forEach(card=>card.addEventListener('click',()=>{const message='Hola, quisiera información y una cita para '+card.dataset.service+'.';document.querySelector('#cita .button').href='https://wa.me/584249571287?text='+encodeURIComponent(message);}));
-    const appointmentForm=document.getElementById('appointmentForm');
-    appointmentForm.addEventListener('submit',(event)=>{
-      event.preventDefault();
-      const data=new FormData(appointmentForm);
-      const message=[
-        'Hola, quiero solicitar una cita en Clínica Sonría & Prestigio.',
-        'Nombre: '+data.get('name'),
-        'Teléfono: '+data.get('phone'),
-        'Tratamiento: '+data.get('service'),
-        data.get('date') ? 'Fecha preferida: '+data.get('date') : ''
-      ].filter(Boolean).join('\n');
-      window.open('https://wa.me/584249571287?text='+encodeURIComponent(message),'_blank','noopener');
-    });
     document.getElementById('year').textContent=new Date().getFullYear();
   </script>
+  <script defer src="/assets/contact-intent.js"></script>
 </body>
 </html>
