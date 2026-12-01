@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sonriayprestigio.com/sitemap.xml
+Sitemap: https://www.sonriayprestigio.com/sitemap.xml
