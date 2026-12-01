@@ -32,9 +32,13 @@
   setMessage();
   select.addEventListener('change', setMessage);
   for (const shortcut of document.querySelectorAll('[data-choose]')) {
-    shortcut.addEventListener('click', () => {
+    shortcut.addEventListener('click', (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
       select.value = shortcut.dataset.choose;
       setMessage();
+      location.hash = "cita";
+      select.focus({preventScroll:true});
     });
   }
 })();
