@@ -1,0 +1,44 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Prueba sintética de medición</title><script>
+window.dataLayer=[{debug_mode:true,page_location:'https://www.sonriayprestigio.com/',page_title:'Prueba sintética',page_referrer:''}];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',functionality_storage:'denied',personalization_storage:'denied'});
+gtag('set',{debug_mode:true,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:'https://www.sonriayprestigio.com/',page_title:'Prueba sintética',page_referrer:''});
+const testLog=[];
+function show(x){testLog.push(x);const pre=document.getElementById('report');if(pre)pre.textContent=JSON.stringify(testLog,null,2);}
+function inspect(h,b){
+ let u;try{u=new URL(h,location.href);}catch{return true;}
+ if(u.hostname==='google-analytics.com'||u.hostname.endsWith('.google-analytics.com')||u.hostname==='analytics.google.com'||u.hostname.endsWith('.analytics.google.com')){
+  if(!u.pathname.includes('/collect'))return true;
+  const body=(typeof b==='string'?b:b instanceof URLSearchParams?b.toString():'');
+  const p=new URLSearchParams(u.search.slice(1)+'&'+body);
+  const event=p.get('en');
+  const dec=decodeURIComponent((u.search+' '+body).replace(/%(?![0-9a-f]{2})/ig,'%25'));
+  const forbidden=[...p.keys()].filter(k=>/^(up[.n]?\.|em$|ph$|uid$|user_data|ep\.(link_url|form_destination|user_data|email|phone|treatment|name))/i.test(k));
+  const synthetic=/QAFAKE|000-000-0000|2099-12-31|wa\.me|_vercel_share|x-vercel-protection-bypass/i.test(dec);
+  const debug=p.get('_dbg')==='1'||p.get('ep.debug_mode')==='true'||p.get('epn.debug_mode')==='1';
+  const allowed=event==='whatsapp_click'&&debug&&p.get('tid')==='G-T4HRVS9VWC'&&!synthetic&&forbidden.length===0&&(!b||body);
+  show({event,target:p.get('tid'),debug,parameterNames:[...new Set(p.keys())],hasSyntheticPatientData:synthetic,unsafeParameters:forbidden,locationIsGeneric:p.get('dl')==='https://www.sonriayprestigio.com/',allowed:!!allowed});
+  return !!allowed;
+ }
+ return !/(^|\.)(doubleclick\.net|googleadservices\.com|googlesyndication\.com)$/i.test(u.hostname)&&!u.pathname.includes('/pagead/');
+}
+const origBeacon=navigator.sendBeacon.bind(navigator);
+navigator.sendBeacon=(u,b)=>inspect(u,b)?origBeacon(u,b):true;
+const origFetch=window.fetch.bind(window);window.fetch=(u,o)=>inspect(typeof u==='string'?u:u.url||u.href,o?.body)?origFetch(u,o):Promise.resolve(new Response(null,{status:204}));
+const xo=XMLHttpRequest.prototype.open,xs=XMLHttpRequest.prototype.send;
+XMLHttpRequest.prototype.open=function(m,u,...a){this.qaUrl=u;return xo.call(this,m,u,...a);};
+XMLHttpRequest.prototype.send=function(b){if(inspect(this.qaUrl,b))return xs.call(this,b);this.abort();};
+const imageSrc=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');
+Object.defineProperty(HTMLImageElement.prototype,'src',{...imageSrc,set(v){if(inspect(v))imageSrc.set.call(this,v);}});
+window.open=()=>{show({whatsapp:'bloqueado por la prueba'});return null;};
+if(new URLSearchParams(location.search).has('gtm_debug')){
+ window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+ const tag=document.createElement('script');tag.async=true;tag.src='https://www.googletagmanager.com/gtm.js?id=GTM-TJXW94MJ';document.head.appendChild(tag);
+}
+</script><script defer src="/assets/contact-intent.js"></script></head><body><main>
+<h1>Prueba sintética de medición</h1><p>Solo vista previa. WhatsApp no se abre ni se envían mensajes.</p>
+<p><a id="testLink" href="https://wa.me/584249571287" target="_blank" rel="noopener noreferrer">Probar botón de WhatsApp</a></p>
+<form id="appointmentForm" hidden><label>Nombre <input id="patientName" value="QAFAKE NOMBRE" required></label><label>Teléfono <input id="patientPhone" value="000-000-0000" required></label><label>Tratamiento <input id="patientService" value="QAFAKE TRATAMIENTO" required></label><label>Fecha <input id="preferredDate" type="date" value="2099-12-31"></label><button>Probar formulario de WhatsApp</button></form>
+<a id="appointmentFallback" href="https://wa.me/584249571287" hidden>WhatsApp de respaldo</a>
+<h2>Eventos y comprobaciones</h2><pre id="report" aria-live="polite"></pre>
+</main><script>window.addEventListener('DOMContentLoaded',()=>{document.addEventListener('click',e=>{if(e.target.closest?.('a[href^="https://wa.me/"]')){e.preventDefault();show({whatsapp:'bloqueado por la prueba'});}}); if(!new URLSearchParams(location.search).has('gtm_debug'))show({status:'Conectar desde Tag Assistant'});});</script></body></html>
